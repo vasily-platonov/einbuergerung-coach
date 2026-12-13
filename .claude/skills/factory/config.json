@@ -1,0 +1,59 @@
+{
+  "baseBranch": null,
+  "workspace": "worktree",
+
+  "commands": {
+    "setup": ["npm ci"],
+    "build": "npm run build",
+    "lint": null,
+    "typecheck": null,
+    "test": {
+      "unit": "npm test",
+      "integration": null,
+      "ui": null
+    },
+    "cleanup": []
+  },
+
+  "tests": {
+    "onMissingCommand": "warn",
+    "unit": { "policy": "auto" },
+    "integration": { "policy": "auto" },
+    "ui": { "policy": "auto" }
+  },
+
+  "routing": {
+    "triage": { "model": "sonnet", "effort": "medium" },
+    "thresholds": { "sonnet": 5, "opus": 11 },
+    "decomposeAbove": 15,
+    "minTier": "haiku",
+    "maxTier": "opus",
+    "escalation": { "enabled": true, "maxSteps": 1 }
+  },
+
+  "grill": {
+    "enabled": true,
+    "minScore": 11,
+    "maxRounds": 3
+  },
+
+  "limits": {
+    "fixAttempts": 3,
+    "reviewRounds": 2,
+    "maxSubtasks": 8
+  },
+
+  "pr": {
+    "draft": false,
+    "onUnresolvedReview": "draft",
+    "onFailure": "branch"
+  },
+
+  "merge": {
+    "auto": false,
+    "strategy": "auto",
+    "method": "squash",
+    "humanReviewFlags": ["security", "auth", "payments", "privacy", "data-migration"],
+    "reviewers": []
+  }
+}
