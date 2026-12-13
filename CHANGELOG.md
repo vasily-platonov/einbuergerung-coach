@@ -13,6 +13,18 @@ A guide to getting an API key.
 
 - `AGENTS.md`: every pull request raises the version once and adds a CHANGELOG entry.
 
+## 1.1.1 (2026-12-13)
+
+Changes to this repository now go through an issue and the Software Factory. The site itself is unchanged.
+
+### Added
+
+- **Software Factory:** the local edition of [SoftwareFactoryTemplate](https://github.com/vasily-platonov/SoftwareFactoryTemplate) in `.claude/`. `/factory <issue>` plans, builds, tests and reviews an issue and opens a pull request. It runs `npm ci`, `npm run build` and `npm test`, and every pull request waits for a person to merge it.
+
+### Documentation
+
+- `AGENTS.md` tells agents to start every code change with an issue and to make it through the factory.
+
 ## 1.1.0 (2026-11-06)
 
 Practise with a model running on your own computer, with no API key.
