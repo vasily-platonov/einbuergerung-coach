@@ -2,6 +2,18 @@
 
 A browser-only trainer for the German naturalization conversation. `README.md` covers what it does, the models and where to edit content.
 
+<!-- software-factory:issue-first -->
+## Change workflow: issue first, then the factory
+
+This repository uses the Software Factory (`.claude/skills/factory`). This rule applies to every agent, whoever asks and however the request is phrased: do not start changing the code yourself.
+
+1. **Issue first.** Any request to change, fix or add code (sources, tests, build configuration, app content) starts with a GitHub issue. Draft the title and body — goal, context, acceptance criteria — show the draft to the user, and create it with `gh issue create` once they confirm.
+2. **Then the factory.** The change itself is made only by running the factory on that issue: `/factory <number>` (or the `factory` label and `/factory next`). Changes to a factory pull request go through `/factory-fix <pr> <note>`.
+3. **Until then, read-only.** Without an issue you may answer questions, explore and explain the code, review, diagnose and propose a plan, but you do not edit those files, commit, push or open pull requests.
+
+The factory's own stages (the `factory-*` subagents and the `factory` / `factory-fix` skills) are exempt: changing code on the issue's branch is their job.
+<!-- /software-factory:issue-first -->
+
 ## Product rules
 
 - **Frontend only.** Each browser talks straight to the provider with the visitor's own API key.
